@@ -1,8 +1,13 @@
 from rest_framework import serializers
-from .models import Usuario
-
+from django.contrib.auth.models import User
+from .models import Empresa
 
 class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Usuario
+        model = User
+        fields = '__all__'
+
+class EmpresaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Empresa
         fields = '__all__'

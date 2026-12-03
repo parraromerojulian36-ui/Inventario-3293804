@@ -1,9 +1,20 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.contrib import messages
+from django.contrib.auth.models import User
+from rest_framework import viewsets
 from .models import Empresa
+from .serializer import UsuarioSerializer, EmpresaSerializer
+
+class UsuarioViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UsuarioSerializer
 
 
+class EmpresaViewSet(viewsets.ModelViewSet):
+    queryset = Empresa.objects.all()
+    serializer_class = EmpresaSerializer
+    
 def home(request):
     empresas = Empresa.objects.all()
     return render(request, 'Usuarios/home.html', {'empresas': empresas})
