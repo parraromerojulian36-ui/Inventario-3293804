@@ -12,8 +12,9 @@ from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.login_view, name='login'),
-    path('login/', views.login_view, name='login_alt'),
+    path('login/', views.login_view, name='login'),
+    path('', RedirectView.as_view(url='/login/', permanent=False)),
+    path('logout/', views.logout_view, name='logout'),
     path('home/', views.home, name='home'),
     path('docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='docs'),
     path('docs/schema/', SpectacularAPIView.as_view(), name='schema'),

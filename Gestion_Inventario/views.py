@@ -1,13 +1,16 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from rest_framework import viewsets
 from .models import Producto
 from .serializer import ProductoSerializer
 
+@login_required
 def home_inventario(request):
     productos = Producto.objects.all()
     return render(request, 'Inventario/home.html', {'productos': productos})
 
+@login_required
 def crear_producto(request):
     if request.method == 'POST':
         Producto.objects.create(
@@ -31,6 +34,7 @@ def crear_producto(request):
     
     return render(request, 'Inventario/crear_producto.html')
 
+@login_required
 def editar_producto(request, sku_interno):
     producto_obj = get_object_or_404(Producto, sku_interno=sku_interno)
     
@@ -56,6 +60,7 @@ def editar_producto(request, sku_interno):
         
     return render(request, 'Usuarios/empresa_forms.html', {'producto': producto_obj})
 
+@login_required
 def eliminar_producto(request, sku_interno):
     producto_obj = get_object_or_404(Producto, sku_interno=sku_interno)
     

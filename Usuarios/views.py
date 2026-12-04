@@ -2,9 +2,12 @@ from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.contrib import messages
 from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
 from rest_framework import viewsets
-from .models import Empresa
-from .serializer import UsuarioSerializer, EmpresaSerializer
+from .models import Empresa, Tercero
+from rest_framework.permissions import DjangoModelPermissions
+from .serializer import UsuarioSerializer, EmpresaSerializer, TerceroSerializer
+
 
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
@@ -14,12 +17,22 @@ class UsuarioViewSet(viewsets.ModelViewSet):
 class EmpresaViewSet(viewsets.ModelViewSet):
     queryset = Empresa.objects.all()
     serializer_class = EmpresaSerializer
-    
+    permission_classes = [DjangoModelPermissions]
+
+
+class TerceroViewSet(viewsets.ModelViewSet):
+    queryset = Tercero.objects.all()
+    serializer_class = TerceroSerializer
+    permission_classes = [DjangoModelPermissions]
+
+
+@login_required
 def home(request):
     empresas = Empresa.objects.all()
     return render(request, 'Usuarios/home.html', {'empresas': empresas})
 
 
+@login_required
 def datos_empresa(request):
     if request.method == 'POST':
         Empresa.objects.create(
@@ -39,6 +52,7 @@ def datos_empresa(request):
     return render(request, 'Usuarios/empresa_forms.html')
 
 
+@login_required
 def crear_empresa(request):
     if request.method == 'POST':
         Empresa.objects.create(
@@ -58,6 +72,7 @@ def crear_empresa(request):
     return render(request, 'Usuarios/empresa_forms.html')
 
 
+@login_required
 def editar_empresa(request, id_empresa):
     empresa_obj = Empresa.objects.filter(id=id_empresa).first()
     if not empresa_obj:
