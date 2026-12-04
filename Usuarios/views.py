@@ -1,12 +1,23 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.contrib import messages
+from django.contrib.auth.models import User
+from rest_framework import viewsets
 from .models import Empresa
+from .serializer import UsuarioSerializer, EmpresaSerializer
+
+class UsuarioViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UsuarioSerializer
 
 
+class EmpresaViewSet(viewsets.ModelViewSet):
+    queryset = Empresa.objects.all()
+    serializer_class = EmpresaSerializer
+    
 def home(request):
     empresas = Empresa.objects.all()
-    return render(request, 'usuarios/home.html', {'empresas': empresas})
+    return render(request, 'Usuarios/home.html', {'empresas': empresas})
 
 
 def datos_empresa(request):
@@ -24,8 +35,8 @@ def datos_empresa(request):
             contacto=request.POST.get('contacto'),
         )
         messages.success(request, '¡Empresa/Persona creada con éxito!')
-        return redirect(reverse('Gestion_Inventario:home_inventario'))
-    return render(request, 'usuarios/empresa_forms.html')
+        return redirect('home')
+    return render(request, 'Usuarios/empresa_forms.html')
 
 
 def crear_empresa(request):
@@ -43,8 +54,8 @@ def crear_empresa(request):
             contacto=request.POST.get('contacto'),
         )
         messages.success(request, '¡Empresa/Persona creada con éxito!')
-        return redirect(reverse('Gestion_Inventario:home_inventario'))
-    return render(request, 'usuarios/empresa_forms.html')
+        return redirect('home')
+    return render(request, 'Usuarios/empresa_forms.html')
 
 
 def editar_empresa(request, id_empresa):
@@ -64,5 +75,5 @@ def editar_empresa(request, id_empresa):
         empresa_obj.contacto = request.POST.get('contacto')
         empresa_obj.save()
         messages.success(request, '¡Los datos de la empresa han sido actualizados con éxito!')
-        return redirect(reverse('Gestion_Inventario:home_inventario'))
-    return render(request, 'usuarios/empresa_forms.html', {'empresa': empresa_obj})
+        return redirect('home')
+    return render(request, 'Usuarios/empresa_forms.html', {'empresa': empresa_obj})
