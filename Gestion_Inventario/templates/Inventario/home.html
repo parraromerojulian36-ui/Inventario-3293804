@@ -57,9 +57,9 @@
 
                     <!-- Botones de Acción -->
                     <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
-                        <button type="button" class="btn btn-success d-flex align-items-center gap-2">
-                            <i class="bi bi-pencil-square"></i> Ingreso Manual
-                        </button>
+                        <a href="{% url 'Gestion_Inventario:crear_producto' %}" class="btn btn-success d-flex align-items-center gap-2">
+                            <i class="bi bi-plus-lg"></i> Ingreso Manual
+                        </a>
                         <button type="button" class="btn btn-outline-success d-flex align-items-center gap-2">
                             <i class="bi bi-file-earmark-excel"></i> Carga por Excel
                         </button>
@@ -102,6 +102,7 @@
                             <th class="text-end">Precio</th>
                             <th class="text-center">Stock</th>
                             <th class="text-center pe-4">Estado</th>
+                            <th class="text-center pe-4">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -117,10 +118,18 @@
                                     {{ p.get_estado_display }}
                                 </span>
                             </td>
+                            <td class="text-center pe-4">
+                                <a href="{% url 'Gestion_Inventario:editar_producto' p.id %}" class="btn btn-sm btn-outline-primary me-1" title="Editar">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a href="{% url 'Gestion_Inventario:eliminar_producto' p.id %}" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </td>
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="6" class="text-center py-5 text-muted">
+                            <td colspan="7" class="text-center py-5 text-muted">
                                 <i class="bi bi-box display-6 d-block mb-2"></i>
                                 No hay productos registrados aún.
                             </td>
