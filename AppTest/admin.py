@@ -1,5 +1,5 @@
 from django.contrib import admin
 
-from .models import Sede
+from usuarios.models import Sede
 
 admin.site.register(Sede)

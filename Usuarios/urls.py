@@ -8,6 +8,7 @@ app_name = 'Usuarios'
 router = routers.DefaultRouter()
 router.register(r'usuariosrest', views.UsuarioViewSet)
 router.register(r'empresasrest', views.EmpresaViewSet, basename='empresasrest')
+router.register(r'sedesrest', views.SedeViewSet, basename='sedesrest')
 
 urlpatterns = [
     path('', views.home, name='home'),

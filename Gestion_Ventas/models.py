@@ -10,6 +10,7 @@ class Venta(models.Model):
     ]
 
     vendedor = models.ForeignKey(User, on_delete=models.PROTECT)
+    sede = models.ForeignKey('usuarios.Sede', on_delete=models.SET_NULL, null=True, blank=True, related_name='ventas')
     fecha_venta = models.DateTimeField(auto_now_add=True)
     cliente_nombre = models.CharField(max_length=150, default="Cliente General")
     cliente_documento = models.CharField(max_length=20, blank=True, null=True)

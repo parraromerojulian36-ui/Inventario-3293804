@@ -44,9 +44,6 @@ INSTALLED_APPS = [
     'Gestion_Inventario',
     'Gestion_Ventas',
     'usuarios',
-    'Usuarios',
-    'rest_framework',
-    'drf_spectacular',
     'corsheaders',
     'AppTest',
     
@@ -75,7 +72,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'Usuarios.context_processors.empresa_actual',
+                'usuarios.context_processors.empresa_actual',
             ],
         },
     },

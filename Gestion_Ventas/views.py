@@ -3,6 +3,10 @@ from django.db import transaction
 from django.contrib import messages
 from .models import Venta, DetalleVenta
 from Gestion_Inventario.models import Producto
+from rest_framework import viewsets
+from .serializer import DetalleVentaSerializer, VentaSerializer
+
+
 
 def registrar_venta(request):
     productos = Producto.objects.filter(estado='ACTIVO', stock_actual__gt=0)
@@ -55,3 +59,17 @@ def registrar_venta(request):
 def historial_ventas(request):
     ventas = Venta.objects.prefetch_related('detalles__producto').order_by('-fecha_venta')
     return render(request, 'Ventas/historial.html', {'ventas': ventas})
+
+class DetalleVentaViewSet(viewsets.ModelViewSet):
+    queryset = DetalleVenta.objects.all()   
+    serializer_class = DetalleVentaSerializer
+    
+    class VentaViewSet(viewsets.ModelViewSet):
+        serializer_class = VentaSerializer
+
+    def get_queryset(self):
+        queryset = Venta.objects.select_related('sede', 'vendedor').order_by('-fecha_venta')
+        sede_id = self.request.query_params.get('sede')
+        if sede_id:
+            queryset = queryset.filter(sede_id=sede_id)
+        return queryset
