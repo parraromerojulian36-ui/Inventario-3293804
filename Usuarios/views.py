@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.contrib import messages
 from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
 from rest_framework import viewsets
 from .models import Empresa,Tercero
 from rest_framework.permissions import DjangoModelPermissions
@@ -31,6 +32,7 @@ def home(request):
     return render(request, 'Usuarios/home.html', {'empresas': empresas})
 
 
+@login_required
 def datos_empresa(request):
     if request.method == 'POST':
         Empresa.objects.create(
@@ -50,6 +52,7 @@ def datos_empresa(request):
     return render(request, 'Usuarios/empresa_forms.html')
 
 
+@login_required
 def crear_empresa(request):
     if request.method == 'POST':
         Empresa.objects.create(
@@ -69,6 +72,7 @@ def crear_empresa(request):
     return render(request, 'Usuarios/empresa_forms.html')
 
 
+@login_required
 def editar_empresa(request, id_empresa):
     empresa_obj = Empresa.objects.filter(id=id_empresa).first()
     if not empresa_obj:

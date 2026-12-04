@@ -1,9 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db import transaction
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from .models import Venta, DetalleVenta
 from Gestion_Inventario.models import Producto
 
+@login_required
 def registrar_venta(request):
     productos = Producto.objects.filter(estado='ACTIVO', stock_actual__gt=0)
     
@@ -52,6 +54,7 @@ def registrar_venta(request):
 
     return render(request, 'Ventas/home.html', {'productos': productos})
 
+@login_required
 def historial_ventas(request):
     ventas = Venta.objects.prefetch_related('detalles__producto').order_by('-fecha_venta')
     return render(request, 'Ventas/historial.html', {'ventas': ventas})

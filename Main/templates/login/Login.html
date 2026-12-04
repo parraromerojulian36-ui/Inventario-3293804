@@ -145,7 +145,14 @@
             <h2>Bienvenido a {{ empresa_actual.razon_social|default:"SIGI" }}</h2>
             <p class="subtitle">Ingresa tus datos</p>
 
-            <form method="get" action="{% url 'Usuarios:crear_empresa' %}">
+            {% if error %}
+            <div class="alert alert-danger py-2 small" role="alert">
+                <i class="bi bi-exclamation-triangle me-1"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
                 <div class="mb-3">
                     <label for="username" class="form-label">Usuario</label>
                     <div class="input-group">
