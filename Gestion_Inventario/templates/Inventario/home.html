@@ -101,7 +101,7 @@
                             <th>Categoría</th>
                             <th class="text-end">Precio</th>
                             <th class="text-center">Stock</th>
-                            <th class="text-center pe-4">Estado</th>
+                            <th class="text-center">Estado</th>
                             <th class="text-center pe-4">Acciones</th>
                         </tr>
                     </thead>
@@ -112,8 +112,14 @@
                             <td class="fw-semibold">{{ p.nombre_producto }}</td>
                             <td class="text-muted">{{ p.categoria|default:"-" }}</td>
                             <td class="text-end">${{ p.precio_venta }}</td>
-                            <td class="text-center">{{ p.stock_actual }}</td>
-                            <td class="text-center pe-4">
+                            <td class="text-center">
+                                {% if p.stock_actual <= p.stock_minimo %}
+                                <span class="badge bg-danger">{{ p.stock_actual }} (Bajo)</span>
+                                {% else %}
+                                <span class="badge bg-success">{{ p.stock_actual }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
                                 <span class="badge {% if p.estado == 'ACTIVO' %}bg-success{% else %}bg-secondary{% endif %}">
                                     {{ p.get_estado_display }}
                                 </span>

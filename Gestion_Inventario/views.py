@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from .models import Producto
 from .serializer import ProductoSerializer
 from .forms import ProductoForm
@@ -57,3 +57,6 @@ def eliminar_producto(request, id_producto):
 class ProductoViewSet(viewsets.ModelViewSet):
     queryset = Producto.objects.all()
     serializer_class = ProductoSerializer
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ['nombre_producto', 'codigo_barras', 'sku_interno', 'categoria']
+    ordering_fields = ['nombre_producto', 'precio_venta', 'stock_actual']
