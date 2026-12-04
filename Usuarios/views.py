@@ -3,8 +3,9 @@ from django.urls import reverse
 from django.contrib import messages
 from django.contrib.auth.models import User
 from rest_framework import viewsets
-from .models import Empresa
-from .serializer import UsuarioSerializer, EmpresaSerializer
+from .models import Empresa,Tercero
+from rest_framework.permissions import DjangoModelPermissions
+from .serializer import UsuarioSerializer, EmpresaSerializer, TerceroSerializer
 
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
@@ -14,6 +15,16 @@ class UsuarioViewSet(viewsets.ModelViewSet):
 class EmpresaViewSet(viewsets.ModelViewSet):
     queryset = Empresa.objects.all()
     serializer_class = EmpresaSerializer
+    
+class EmpresaViewSet(viewsets.ModelViewSet):
+    queryset = Empresa.objects.all()
+    serializer_class = EmpresaSerializer
+    permission_classes = [DjangoModelPermissions]
+
+class TerceroViewSet(viewsets.ModelViewSet):
+    queryset = Tercero.objects.all()
+    serializer_class = TerceroSerializer
+    permission_classes = [DjangoModelPermissions]
     
 def home(request):
     empresas = Empresa.objects.all()
